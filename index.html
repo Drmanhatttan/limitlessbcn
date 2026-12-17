@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#010717" />
+<meta name="description" content="Limitless Solutions — IT, systems & content for growing brands. Barcelona → worldwide. DM 'LIMITLESS' on Instagram to start." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23010717'/%3E%3Cpath d='M155 74 C138 52 98 43 74 62 C50 81 48 119 70 140 C93 160 132 155 161 131 C174 119 187 109 200 100 C213 91 226 81 239 69 C268 45 307 40 330 60 C352 81 350 119 326 138 C302 157 262 148 245 126' fill='none' stroke='%2312d9f7' stroke-width='52'/%3E%3C/svg%3E" />
+<title>Limitless Solutions — No limits. No ceilings.</title>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="canonical" href="https://limitlessbcn.com/" />
+<meta property="og:title" content="Limitless Solutions — No limits. No ceilings." />
+<meta property="og:description" content="IT, systems & content for growing brands. Barcelona → worldwide." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://limitlessbcn.com/" />
+<meta property="og:image" content="https://limitlessbcn.com/icon-512.png" />
+
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* palette sampled from the @limitlesssolutionsbcn profile-picture logo:
+     near-black navy ground, blue ribbon tips, bright cyan ribbon body, white wordmark */
+  :root{
+    --bg:#010717;
+    --bg-2:#010a1b;
+    --panel:#020d1e;
+    --panel-2:#031222;
+    --line:rgba(24,232,245,.15);
+    --line-strong:rgba(24,232,245,.34);
+    --ink:#ffffff;
+    --muted:#9fb4c8;
+    --muted-2:#7d95ad;
+    --cyan:#18e8f5;
+    --blue:#028cfd;
+    --cyan-soft:rgba(24,232,245,.10);
+    --radius:20px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 0px);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--cyan);color:#010717}
+  a{color:inherit}
+  button,input,textarea{font:inherit}
+  button,[role="button"],summary{min-height:44px}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:"Montserrat","Satoshi",system-ui,sans-serif;line-height:1.14;margin:0;font-weight:800;text-transform:uppercase}
+  h2{font-size:clamp(1.9rem,4.2vw,2.9rem);letter-spacing:.01em}
+  /* the logo wordmark: white, bold geometric capitals, wide tracking */
+  .wordmark{font-family:"Montserrat","Satoshi",system-ui,sans-serif;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.38em;text-indent:.38em;line-height:1.1}
+  .lede{color:var(--muted);font-size:clamp(1.05rem,2vw,1.22rem);max-width:56ch}
+  .grad{background:linear-gradient(92deg,var(--blue),var(--cyan) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(1,7,23,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;height:68px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-height:44px}
+  .brand svg{flex:none;display:block}
+  .brand .wordmark{font-size:.95rem;letter-spacing:.34em;text-indent:0}
+  .nav nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .nav nav a{text-decoration:none;color:var(--muted);font-weight:500;padding:10px 13px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+  .nav nav a:hover{color:var(--ink);background:var(--cyan-soft)}
+  .nav nav a.btn-primary{color:#010717}
+  .nav nav a.btn-primary:hover{color:#010717;background:linear-gradient(92deg,var(--blue),var(--cyan))}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:52px;padding:13px 26px;border-radius:999px;border:1px solid transparent;
+    font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;text-align:center;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn-primary{background:linear-gradient(92deg,var(--blue),var(--cyan));color:#010717;box-shadow:0 8px 26px rgba(2,140,253,.22)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(24,232,245,.26)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{background:var(--cyan-soft)}
+  .btn-nav{min-height:44px;padding:9px 20px;font-size:.95rem}
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;margin:0 6px;padding:3px;
+    border:1px solid var(--line-strong);border-radius:999px;background:rgba(2,13,30,.6)}
+  .lang-btn{min-height:38px;min-width:46px;padding:6px 13px;border:0;border-radius:999px;cursor:pointer;
+    background:transparent;color:var(--muted);font-weight:800;font-size:.85rem;letter-spacing:.07em;
+    transition:background .15s ease,color .15s ease}
+  .lang-btn:hover{color:var(--ink)}
+  .lang-btn[aria-pressed="true"]{background:linear-gradient(92deg,var(--blue),var(--cyan));color:#010717}
+  .lang-btn[aria-pressed="true"]:hover{color:#010717}
+  .btn .arrow{transition:transform .18s ease}
+  .btn:hover .arrow{transform:translateX(3px)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:clamp(52px,8vw,104px) 0 clamp(56px,7vw,88px);overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    /* flat near-black navy like the logo ground, one faint blue wash behind the loop */
+    background:radial-gradient(600px 400px at 78% 44%,rgba(2,140,253,.10),transparent 65%);
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,76px);align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 11px;border:1px solid var(--line-strong);
+    border-radius:999px;color:var(--muted);font-size:.9rem;font-weight:500;background:rgba(2,13,30,.6);
+  }
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(24,232,245,.55);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,232,245,.5)}70%{box-shadow:0 0 0 9px rgba(24,232,245,0)}100%{box-shadow:0 0 0 0 rgba(24,232,245,0)}}
+  h1{font-size:clamp(2.55rem,6.2vw,4.55rem);margin:26px 0 22px;line-height:1.1;letter-spacing:.005em}
+  h1 .line{display:block}
+  /* gradient text clips descenders (the g in "beginning") without breathing room */
+  h1 .line.grad,h2 .grad{padding-bottom:.14em;margin-bottom:-.14em}
+  .hero .lede{margin:0 0 34px}
+  .hero .lede strong{color:var(--ink);font-weight:700}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .cta-note{margin:18px 0 0;color:var(--muted-2);font-size:.94rem}
+  .cta-note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cyan);background:var(--cyan-soft);padding:2px 8px;border-radius:6px;font-size:.9em}
+
+  .hero-visual{position:relative;text-align:center}
+  /* the logo lockup exactly as in the profile picture: ribbon loop on flat
+     near-black navy, LIMITLESS wordmark beneath it — no card, no frame */
+  .logo-stage{padding:clamp(10px,3vw,34px) 0 0}
+  .logo-stage svg.loop{width:min(400px,88%);height:auto;display:block;margin:0 auto;overflow:visible;
+    animation:logo-in .9s ease both}
+  @keyframes logo-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .logo-stage .wordmark{font-size:clamp(1.85rem,4.6vw,3rem);margin-top:clamp(26px,4vw,44px)}
+  .hero-visual .caption{text-align:center;color:var(--muted-2);font-size:.95rem;margin:26px 0 0}
+
+  /* ---------- strip ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:14px 44px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+  .strip p{margin:0;color:var(--muted);font-weight:500}
+  .strip p strong{color:var(--ink)}
+  .strip .route{font-family:"Montserrat",sans-serif;font-size:1.05rem;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .strip .route .grad{font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(64px,9vw,112px) 0}
+  .section-head{max-width:720px;margin-bottom:clamp(36px,5vw,58px)}
+  .section-head h2{margin-bottom:16px}
+  .section-head p{margin:0;color:var(--muted);font-size:1.1rem}
+
+  /* services as editorial rows */
+  .service{
+    display:grid;grid-template-columns:88px 1fr 1.1fr;gap:clamp(18px,4vw,52px);
+    padding:clamp(30px,4.5vw,46px) 6px;border-top:1px solid var(--line);align-items:start;
+  }
+  .service:last-of-type{border-bottom:1px solid var(--line)}
+  .service .num{font-family:"Montserrat",sans-serif;font-size:1rem;font-weight:700;color:var(--cyan);
+    border:1px solid var(--line-strong);border-radius:999px;width:52px;height:52px;display:grid;place-items:center}
+  .service h3{font-size:clamp(1.3rem,2.6vw,1.75rem);letter-spacing:.02em;margin-bottom:10px}
+  .service .for{color:var(--muted-2);font-size:.95rem;margin:0}
+  .service .desc{color:var(--muted);margin:0 0 18px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .tags li{font-size:.87rem;font-weight:500;color:#c9f6fb;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(24,232,245,.05)}
+
+  /* ---------- message builder ---------- */
+  .builder-section{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .builder-section::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(640px 380px at 92% 0%,rgba(2,140,253,.10),transparent 62%)}
+  .builder-grid{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(36px,6vw,72px);align-items:start}
+  .builder-copy h2{margin-bottom:16px}
+  .builder-copy p{color:var(--muted);margin:0 0 18px;font-size:1.08rem}
+  .builder-copy .steps-mini{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+  .builder-copy .steps-mini li{display:flex;gap:13px;align-items:flex-start;color:var(--muted)}
+  .builder-copy .steps-mini b{color:var(--ink)}
+  .step-badge{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));color:#010717;font-weight:900;font-size:.85rem;margin-top:2px}
+
+  .builder{
+    border:1px solid var(--line-strong);border-radius:26px;background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    padding:clamp(24px,4vw,38px);box-shadow:0 28px 70px rgba(0,0,0,.55);
+  }
+  .builder label,.builder legend{font-weight:700;font-size:.98rem}
+  .builder fieldset{border:0;margin:0 0 24px;padding:0}
+  .builder legend{margin-bottom:13px;padding:0}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    min-height:46px;padding:10px 18px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line-strong);background:transparent;color:var(--muted);
+    font-weight:700;font-size:.95rem;transition:all .15s ease;
+  }
+  .chip:hover{color:var(--ink);border-color:var(--cyan)}
+  .chip[aria-pressed="true"]{background:linear-gradient(92deg,var(--blue),var(--cyan));color:#010717;border-color:transparent}
+  .field{margin-bottom:24px}
+  .field label{display:block;margin-bottom:10px}
+  .field label span{color:var(--muted-2);font-weight:500}
+  .field input{
+    width:100%;min-height:52px;padding:13px 16px;border-radius:14px;
+    border:1px solid var(--line-strong);background:rgba(1,7,23,.7);color:var(--ink);font-size:1rem;
+  }
+  .field input::placeholder{color:var(--muted-2)}
+  .field input:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(24,232,245,.22)}
+  .preview-label{font-weight:700;font-size:.98rem;margin:0 0 10px}
+  .preview{
+    border:1px dashed var(--line-strong);border-radius:16px;padding:18px 20px;
+    background:rgba(1,7,23,.65);color:#e6fbfe;font-size:1.02rem;line-height:1.65;margin:0 0 22px;min-height:96px;
+  }
+  .preview .kw{color:var(--cyan);font-weight:900;letter-spacing:.03em}
+  .field input[aria-invalid="true"]{border-color:#ff8fa3;box-shadow:0 0 0 3px rgba(255,143,163,.18)}
+  .preview .reply-to{color:var(--muted);font-size:.95rem}
+  .builder-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .email-note{margin:14px 0 0;color:var(--muted-2);font-size:.92rem}
+  .email-note a{color:var(--cyan);font-weight:700;text-decoration:none}
+  .email-note a:hover{text-decoration:underline}
+  .copy-link{
+    margin-top:8px;padding:8px 2px;min-height:44px;background:none;border:0;cursor:pointer;
+    color:var(--muted);font-weight:700;font-size:.95rem;text-decoration:underline;text-underline-offset:4px;
+  }
+  .copy-link:hover{color:var(--cyan)}
+  .copy-status{margin:6px 0 0;color:var(--cyan);font-weight:700;font-size:.95rem;min-height:1.4em}
+  @media (max-width:560px){
+    .builder-actions{grid-template-columns:1fr}
+  }
+
+  /* ---------- process ---------- */
+  .process{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+  .process article{padding:34px 30px 8px 0;position:relative}
+  .process article + article{padding-left:30px;border-left:1px solid var(--line)}
+  .process .p-num{font-family:"Montserrat",sans-serif;font-size:3rem;font-weight:800;line-height:1;
+    background:linear-gradient(180deg,var(--cyan),rgba(2,140,253,.35));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .process h3{font-size:1.18rem;letter-spacing:.03em;margin:18px 0 10px}
+  .process p{color:var(--muted);margin:0}
+  .process code{font-family:ui-monospace,Menlo,monospace;color:var(--cyan);background:var(--cyan-soft);padding:1px 7px;border-radius:6px;font-size:.92em}
+
+  /* ---------- who ---------- */
+  .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,72px);align-items:start}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .checklist li{display:flex;gap:15px;padding:19px 4px;border-top:1px solid var(--line);color:var(--muted);align-items:flex-start}
+  .checklist li:last-child{border-bottom:1px solid var(--line)}
+  .checklist b{color:var(--ink)}
+  .tick{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-strong);
+    display:grid;place-items:center;color:var(--cyan);margin-top:2px}
+  .tick svg{display:block}
+
+  /* ---------- faq ---------- */
+  .faq{max-width:820px}
+  details{border-top:1px solid var(--line)}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    padding:22px 4px;font-family:"Montserrat",sans-serif;font-size:1.12rem;font-weight:700;min-height:56px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .plus{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong);
+    display:grid;place-items:center;color:var(--cyan);font-family:"Satoshi",sans-serif;font-size:1.25rem;font-weight:400;
+    transition:transform .25s ease}
+  details[open ] summary .plus{transform:rotate(45deg)}
+  details .answer{color:var(--muted);margin:0;padding:0 44px 26px 4px;max-width:66ch}
+  details .answer a{color:var(--cyan);font-weight:700}
+
+  /* ---------- final cta ---------- */
+  .final{padding-bottom:clamp(72px,10vw,120px)}
+  .final-card{
+    position:relative;text-align:center;border:1px solid var(--line-strong);border-radius:32px;overflow:hidden;
+    padding:clamp(52px,8vw,88px) clamp(22px,6vw,72px);
+    background:linear-gradient(180deg,#020d1e,#010717 70%);
+  }
+  .final-card::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(560px 300px at 50% -10%,rgba(24,232,245,.14),transparent 65%)}
+  .final-card > *{position:relative}
+  .final-card svg.loop{margin:0 auto;display:block;width:min(210px,60%);height:auto}
+  .final-card .wordmark{font-size:1.35rem;color:#fff;max-width:none;margin:26px auto 40px}
+  .final-card h2{font-size:clamp(2.1rem,5.6vw,3.7rem);margin-bottom:18px}
+  .final-card p{color:var(--muted);max-width:52ch;margin:0 auto 34px;font-size:1.12rem}
+  .final-card .cta-row{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted-2);font-size:.95rem}
+  .foot{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center;justify-content:space-between}
+  .foot a{color:var(--muted);font-weight:700;text-decoration:none;padding:10px 4px;display:inline-flex;min-height:44px;align-items:center}
+  .foot a:hover{color:var(--cyan)}
+  .foot-lockup{display:flex;align-items:center;gap:13px}
+  .foot-lockup svg{display:block;flex:none}
+  .foot-lockup .wordmark{font-size:.85rem;letter-spacing:.32em;text-indent:0}
+
+  /* sticky mobile CTA */
+  .mobile-cta{display:none}
+  @media (max-width:760px){
+    body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mobile-cta{
+      display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;
+      padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      background:rgba(1,7,23,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border-top:1px solid var(--line-strong);
+    }
+    .mobile-cta .btn{flex:1;min-height:54px}
+  }
+
+  @media (max-width:920px){
+    .nav nav a:not(.btn){display:none}
+    .hero-grid,.builder-grid,.who-grid{grid-template-columns:1fr}
+    .hero-visual{max-width:560px}
+    .process{grid-template-columns:1fr;border-top:0}
+    .process article{padding:26px 0;border-top:1px solid var(--line)}
+    .process article + article{padding-left:0;border-left:0}
+    .service{grid-template-columns:56px 1fr}
+    .service .detail{grid-column:2}
+  }
+  @media (max-width:640px){
+    .nav{gap:12px}
+    .nav nav a:not(.btn){display:none}
+    .nav nav a.btn-nav{display:none}
+    .brand{gap:10px}
+    .brand svg{width:46px;height:23px}
+    .brand .wordmark{font-size:.78rem;letter-spacing:.26em}
+    .btn-nav{padding:9px 15px;font-size:.9rem}
+    .logo-stage .wordmark{letter-spacing:.3em;text-indent:.3em}
+    .cta-row .btn{flex:1 1 100%}
+    .final-card .cta-row .btn{flex:1 1 auto}
+    .service{grid-template-columns:1fr;gap:16px}
+    .service .detail{grid-column:1}
+    details .answer{padding-right:4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .logo-stage svg.loop,.pill .dot{animation:none}
+    .orbit-dot{display:none}
+    .btn,.chip,.lang-btn,summary .plus{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Limitless ribbon loop, recreated from the @limitlesssolutionsbcn profile
+     picture: a thick open ribbon (not a closed thin stroke) whose two ends
+     tuck inside the loops, deep blue at the tips fading to bright cyan
+     through the body. Drawn in three segments so the gradient follows the
+     ribbon, with join circles so the segments meet seamlessly. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ribbonLeft" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#028cfd"/>
+      <stop offset=".45" stop-color="#09b8f8"/>
+      <stop offset=".78" stop-color="#14ddf6"/>
+      <stop offset="1" stop-color="#1cecf0"/>
+    </linearGradient>
+    <linearGradient id="ribbonMid" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1cecf0"/>
+      <stop offset=".6" stop-color="#16e2f6"/>
+      <stop offset="1" stop-color="#0dd2fc"/>
+    </linearGradient>
+    <linearGradient id="ribbonRight" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12dcf7"/>
+      <stop offset=".55" stop-color="#12dcf7"/>
+      <stop offset="1" stop-color="#028cfd"/>
+    </linearGradient>
+    <symbol id="limitless-loop" viewBox="0 0 400 200">
+      <circle cx="161" cy="131" r="26" fill="#1cecf0"/>
+      <circle cx="330" cy="60" r="26" fill="#10d7f8"/>
+      <path d="M155 74 C138 52 98 43 74 62 C50 81 48 119 70 140 C93 160 132 155 161 131"
+        fill="none" stroke="url(#ribbonLeft)" stroke-width="52"/>
+      <path d="M161 131 C174 119 187 109 200 100 C213 91 226 81 239 69 C268 45 307 40 330 60"
+        fill="none" stroke="url(#ribbonMid)" stroke-width="52"/>
+      <path d="M330 60 C352 81 350 119 326 138 C302 157 262 148 245 126"
+        fill="none" stroke="url(#ribbonRight)" stroke-width="52"/>
+      <!-- white dot travelling around the loop: it follows the ribbon's
+           centreline through both loops and across the centre crossing,
+           closing the open ribbon ends back to the start -->
+      <g class="orbit-dot" aria-hidden="true">
+        <circle r="19" fill="#ffffff" opacity=".16"/>
+        <circle r="10.5" fill="#ffffff"/>
+        <animateMotion dur="7s" repeatCount="indefinite"
+          path="M155 74 C138 52 98 43 74 62 C50 81 48 119 70 140 C93 160 132 155 161 131 C174 119 187 109 200 100 C213 91 226 81 239 69 C268 45 307 40 330 60 C352 81 350 119 326 138 C302 157 262 148 245 126 C230 115 215 107 200 100 C185 93 168 84 155 74 Z"/>
+      </g>
+    </symbol>
+    <!-- static version for the small header/footer lockups: same ribbon,
+         no travelling white dot (animation is only on the large hero and
+         closing loops) -->
+    <symbol id="limitless-loop-static" viewBox="0 0 400 200">
+      <circle cx="161" cy="131" r="26" fill="#1cecf0"/>
+      <circle cx="330" cy="60" r="26" fill="#10d7f8"/>
+      <path d="M155 74 C138 52 98 43 74 62 C50 81 48 119 70 140 C93 160 132 155 161 131"
+        fill="none" stroke="url(#ribbonLeft)" stroke-width="52"/>
+      <path d="M161 131 C174 119 187 109 200 100 C213 91 226 81 239 69 C268 45 307 40 330 60"
+        fill="none" stroke="url(#ribbonMid)" stroke-width="52"/>
+      <path d="M330 60 C352 81 350 119 326 138 C302 157 262 148 245 126"
+        fill="none" stroke="url(#ribbonRight)" stroke-width="52"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Limitless Solutions — home">
+      <svg width="56" height="28" viewBox="0 0 400 200" aria-hidden="true"><use href="#limitless-loop-static"/></svg>
+      <span class="wordmark">Limitless</span>
+    </a>
+    <nav aria-label="Page">
+      <a href="#services">Services</a>
+      <a href="#start">How it starts</a>
+      <a href="#faq">FAQ</a>
+      <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+      </div>
+      <a class="btn btn-primary btn-nav" href="https://ig.me/m/limitlesssolutionsbcn" target="_blank" rel="noopener">DM “LIMITLESS”</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot" aria-hidden="true"></span> IT, systems &amp; content for growing brands</span>
+        <h1>
+          <span class="line">No limits.</span>
+          <span class="line">No ceilings.</span>
+          <span class="line grad">Just the beginning.</span>
+        </h1>
+        <p class="lede">Limitless Solutions builds the <strong>tech, systems and content</strong> behind brands that want to grow — websites that convert, workflows that save hours, content that gets seen, and AI agents that answer your DMs. From Barcelona, for the world.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://ig.me/m/limitlesssolutionsbcn" target="_blank" rel="noopener">DM “LIMITLESS” on Instagram <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#build">Build my first message</a>
+        </div>
+        <p class="cta-note">One word starts it: send <code>LIMITLESS</code> to <strong>@limitlesssolutionsbcn</strong> and tell us where you’re stuck.</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="logo-stage">
+          <svg class="loop" viewBox="0 0 400 200" role="img" aria-label="The Limitless logo: a thick blue-to-cyan infinity ribbon on near-black navy"><use href="#limitless-loop"/></svg>
+          <p class="wordmark" aria-hidden="true">Limitless</p>
+        </div>
+        <p class="caption">IT · Systems · Content · AI Agents — one partner for the tech, the systems and the story.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <p class="route">Barcelona <span class="grad">→ worldwide</span></p>
+      <p>For <strong>growing brands, creators and businesses</strong> ready to level up</p>
+      <p>Start in the DMs — <strong>no forms, no waiting rooms</strong></p>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What we build <span class="grad">for you</span></h2>
+        <p>Three pillars, one goal: a brand that runs smoothly and grows visibly. Pick one, or let us connect all three.</p>
+      </div>
+
+      <article class="service">
+        <div class="num" aria-hidden="true">01</div>
+        <div>
+          <h3>IT &amp; Systems</h3>
+          <p class="for">For brands drowning in manual work</p>
+        </div>
+        <div class="detail">
+          <p class="desc">The backbone of your business, set up properly: tools that talk to each other, automations that remove repetitive tasks, and a setup your team can actually run.</p>
+          <ul class="tags">
+            <li>Business systems setup</li><li>Automations &amp; workflows</li><li>Accounts &amp; tools organised</li><li>Tech support that answers</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="service">
+        <div class="num" aria-hidden="true">02</div>
+        <div>
+          <h3>Content that converts</h3>
+          <p class="for">For brands that need to be seen — and chosen</p>
+        </div>
+        <div class="detail">
+          <p class="desc">Landing pages, social content and campaigns with one job: turning attention into clients. Clear message, strong look, a call to action people actually tap.</p>
+          <ul class="tags">
+            <li>Landing pages</li><li>Instagram content systems</li><li>Reels &amp; carousels</li><li>Brand look &amp; messaging</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="service">
+        <div class="num" aria-hidden="true">03</div>
+        <div>
+          <h3>AI agents for your business</h3>
+          <p class="for">For brands whose DMs never sleep</p>
+        </div>
+        <div class="detail">
+          <p class="desc">An AI agent that greets your followers, answers the questions you get every day, and points people to buy or book — while you focus on the work only you can do.</p>
+          <ul class="tags">
+            <li>DM agent setup</li><li>FAQs answered 24/7</li><li>Leads captured, not lost</li><li>Handover to you when it matters</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- MESSAGE BUILDER -->
+  <section class="builder-section" id="build">
+    <div class="wrap builder-grid">
+      <div class="builder-copy">
+        <h2>Not sure what to say? <span class="grad">We wrote it for you.</span></h2>
+        <p>Most clients start with a single message. Pick what you need, add your name and email, and send it straight to our inbox — or drop it into our Instagram DM instead.</p>
+        <ol class="steps-mini">
+          <li><span class="step-badge">1</span><span><b>Choose your goal</b> — clients, systems, content or an AI agent.</span></li>
+          <li><span class="step-badge">2</span><span><b>Add your name and email</b> — so we can reply to you directly.</span></li>
+          <li><span class="step-badge">3</span><span><b>Send it your way</b> — by email in one tap, or paste it into the Instagram DM.</span></li>
+        </ol>
+      </div>
+
+      <div class="builder">
+        <fieldset>
+          <legend>What do you need most?</legend>
+          <div class="chips" id="needChips">
+            <button type="button" class="chip" aria-pressed="true" data-need="getting more clients from my online presence">More clients</button>
+            <button type="button" class="chip" aria-pressed="false" data-need="setting up IT and systems so my business runs smoothly">IT &amp; systems</button>
+            <button type="button" class="chip" aria-pressed="false" data-need="content that grows my brand and converts followers into clients">Content</button>
+            <button type="button" class="chip" aria-pressed="false" data-need="an AI agent to answer my DMs and capture leads">AI DM agent</button>
+            <button type="button" class="chip" aria-pressed="false" data-need="a landing page that turns visitors into DMs and clients">A landing page</button>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="brandName">Your name or brand <span>(optional)</span></label>
+          <input id="brandName" type="text" placeholder="e.g. Sofia — Bloom Studio" autocomplete="name" maxlength="60" />
+        </div>
+
+        <div class="field">
+          <label for="visitorEmail">Your email <span>(so we can reply)</span></label>
+          <input id="visitorEmail" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" maxlength="120" />
+        </div>
+
+        <p class="preview-label" id="previewLabel">Your message</p>
+        <p class="preview" id="preview" aria-labelledby="previewLabel"></p>
+
+        <div class="builder-actions">
+          <a class="btn btn-primary" id="emailBtn" href="mailto:franzjohannboy@gmail.com"><span>Send by email</span></a>
+          <a class="btn btn-ghost" href="https://ig.me/m/limitlesssolutionsbcn" target="_blank" rel="noopener">Open Instagram DM <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="email-note">The email button opens your mail app with everything pre-filled — you just press send. No mail app? Send it by Instagram DM instead.</p>
+        <button type="button" class="copy-link" id="copyBtn">Copy message</button>
+        <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="start">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it starts</h2>
+        <p>No intake forms, no discovery-call maze. Three steps between you and momentum.</p>
+      </div>
+      <div class="process">
+        <article>
+          <div class="p-num" aria-hidden="true">1</div>
+          <h3>DM “LIMITLESS”</h3>
+          <p>Message <code>@limitlesssolutionsbcn</code> on Instagram with the word <code>LIMITLESS</code> and one line about your brand.</p>
+        </article>
+        <article>
+          <div class="p-num" aria-hidden="true">2</div>
+          <h3>We map the bottleneck</h3>
+          <p>We look at where growth is leaking — tech, systems, content or follow-up — and agree the highest-impact fix first.</p>
+        </article>
+        <article>
+          <div class="p-num" aria-hidden="true">3</div>
+          <h3>We build, you grow</h3>
+          <p>We set it up, show you how it runs, and keep improving it with you. Barcelona-based, working worldwide.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section style="padding-top:0">
+    <div class="wrap who-grid">
+      <div class="section-head" style="margin-bottom:0">
+        <h2>Sound <span class="grad">familiar?</span></h2>
+        <p style="margin-top:16px">If you nodded at any of these, you’re exactly who Limitless was built for.</p>
+        <div class="cta-row" style="margin-top:30px">
+          <a class="btn btn-primary" href="https://ig.me/m/limitlesssolutionsbcn" target="_blank" rel="noopener">That’s me — let’s talk <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>You post, but clients don’t come.</b> Attention without a path to buy is just noise — we build the path.</span></li>
+        <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Everything runs through you.</b> DMs, follow-ups, tools, content — if you stop, it all stops.</span></li>
+        <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Your tech is a patchwork.</b> Accounts, apps and files everywhere, nothing connected.</span></li>
+        <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>You’re ready to look the part.</b> A brand that feels premium gets treated — and paid — like one.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Before you DM</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>How do we start?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Send the word <strong>LIMITLESS</strong> to <a href="https://ig.me/m/limitlesssolutionsbcn" target="_blank" rel="noopener">@limitlesssolutionsbcn on Instagram</a>, plus one line about your brand and what you need. We’ll reply there and take it step by step — no form to fill in first.</p>
+        </details>
+        <details>
+          <summary>Where are you based? Do you work remotely?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">We’re in Barcelona and work with brands worldwide. Everything — setup, content, systems, AI agents — can be built and handed over remotely.</p>
+        </details>
+        <details>
+          <summary>I don’t know exactly what I need. Is that a problem?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Not at all — that’s the normal starting point. Tell us the symptom (“no clients from Instagram”, “I’m buried in DMs”, “my tools are a mess”) and we’ll identify the fix with the biggest impact first.</p>
+        </details>
+        <details>
+          <summary>What does an AI DM agent actually do?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">It greets people who message your business, answers your most common questions, shares the right links, and captures leads — day and night. When a conversation needs a human, it hands over to you with the context intact.</p>
+        </details>
+        <details>
+          <summary>What does it cost?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">It depends on what we build — a landing page, a systems setup and an AI agent are very different scopes. DM us what you’re aiming for and we’ll scope it honestly before anything starts, so there are no surprises.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" style="padding-top:0">
+    <div class="wrap">
+      <div class="final-card">
+        <svg class="loop" viewBox="0 0 400 200" aria-hidden="true"><use href="#limitless-loop"/></svg>
+        <p class="wordmark" aria-hidden="true">Limitless</p>
+        <h2>Your ceiling is<br /><span class="grad">optional.</span></h2>
+        <p>Send one word and start the conversation. We’ll take it from there — systems, content and AI that help your brand grow without limits.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://ig.me/m/limitlesssolutionsbcn" target="_blank" rel="noopener">DM “LIMITLESS” now <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/limitlesssolutionsbcn/" target="_blank" rel="noopener">See @limitlesssolutionsbcn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="foot-lockup" style="margin:0">
+      <svg width="48" height="24" viewBox="0 0 400 200" aria-hidden="true"><use href="#limitless-loop-static"/></svg>
+      <span class="wordmark">Limitless</span>
+      <span>Solutions · No limits. No ceilings. Just the beginning. ♾️</span>
+    </p>
+    <p style="margin:0">Barcelona → worldwide</p>
+    <a href="https://www.instagram.com/limitlesssolutionsbcn/" target="_blank" rel="noopener">@limitlesssolutionsbcn</a>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn btn-primary" href="https://ig.me/m/limitlesssolutionsbcn" target="_blank" rel="noopener">DM “LIMITLESS” on Instagram →</a>
+</div>
+
+<script>
+(function(){
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#needChips .chip'));
+  var brandInput = document.getElementById('brandName');
+  var emailInput = document.getElementById('visitorEmail');
+  var emailBtn = document.getElementById('emailBtn');
+  var preview = document.getElementById('preview');
+  var copyBtn = document.getElementById('copyBtn');
+  var copyStatus = document.getElementById('copyStatus');
+  var need = chips[0].getAttribute('data-need');
+  var OWNER_EMAIL = 'franzjohannboy@gmail.com';
+
+  var needEs = {
+    "getting more clients from my online presence": "conseguir más clientes con mi presencia online",
+    "setting up IT and systems so my business runs smoothly": "configurar la IT y los sistemas para que mi negocio funcione sin fricción",
+    "content that grows my brand and converts followers into clients": "crear contenido que haga crecer mi marca y convierta seguidores en clientes",
+    "an AI agent to answer my DMs and capture leads": "tener un agente de IA que responda mis mensajes y capte clientes potenciales",
+    "a landing page that turns visitors into DMs and clients": "crear una landing page que convierta visitas en mensajes y clientes"
+  };
+  var needLabelEn = {
+    "getting more clients from my online presence": "More clients",
+    "setting up IT and systems so my business runs smoothly": "IT & systems",
+    "content that grows my brand and converts followers into clients": "Content",
+    "an AI agent to answer my DMs and capture leads": "AI DM agent",
+    "a landing page that turns visitors into DMs and clients": "A landing page"
+  };
+  var needLabelEs = {
+    "getting more clients from my online presence": "Más clientes",
+    "setting up IT and systems so my business runs smoothly": "IT y sistemas",
+    "content that grows my brand and converts followers into clients": "Contenido",
+    "an AI agent to answer my DMs and capture leads": "Agente de IA",
+    "a landing page that turns visitors into DMs and clients": "Una landing page"
+  };
+  function isEs(){ return document.documentElement.lang === 'es'; }
+  function messageText(){
+    var who = brandInput.value.trim();
+    if (isEs()) {
+      var introEs = who ? ("¡Hola! Soy " + who + ". ") : "¡Hola! ";
+      return "LIMITLESS — " + introEs + "Necesito ayuda para " + (needEs[need] || need) + ". ¿Podemos hablar de los próximos pasos?";
+    }
+    var intro = who ? ("Hi! I'm " + who + ". ") : "Hi! ";
+    return "LIMITLESS — " + intro + "I need help with " + need + ". Can we talk about next steps?";
+  }
+  function emailHref(){
+    var who = brandInput.value.trim();
+    var email = emailInput.value.trim();
+    var subject, body;
+    if (isEs()) {
+      subject = "Consulta LIMITLESS — " + (needLabelEs[need] || need);
+      body = messageText() + "\n\n" +
+        "Necesito: " + (needLabelEs[need] || need) + "\n" +
+        "Nombre / marca: " + (who || "—") + "\n" +
+        "Email: " + (email || "—");
+    } else {
+      subject = "LIMITLESS enquiry — " + (needLabelEn[need] || need);
+      body = messageText() + "\n\n" +
+        "I need: " + (needLabelEn[need] || need) + "\n" +
+        "Name / brand: " + (who || "—") + "\n" +
+        "Email: " + (email || "—");
+    }
+    return "mailto:" + OWNER_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  }
+  function render(){
+    var text = messageText();
+    preview.innerHTML = '';
+    var kw = document.createElement('span');
+    kw.className = 'kw';
+    kw.textContent = 'LIMITLESS';
+    preview.appendChild(kw);
+    preview.appendChild(document.createTextNode(text.slice('LIMITLESS'.length)));
+    var email = emailInput.value.trim();
+    if (email) {
+      preview.appendChild(document.createElement('br'));
+      preview.appendChild(document.createElement('br'));
+      var reply = document.createElement('span');
+      reply.className = 'reply-to';
+      reply.textContent = (isEs() ? "Responder a: " : "Reply to: ") + email;
+      preview.appendChild(reply);
+    }
+    emailBtn.setAttribute('href', emailHref());
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      need = chip.getAttribute('data-need');
+      copyStatus.textContent = '';
+      render();
+    });
+  });
+  brandInput.addEventListener('input', function(){
+    copyStatus.textContent = '';
+    render();
+  });
+  emailInput.addEventListener('input', function(){
+    emailInput.removeAttribute('aria-invalid');
+    copyStatus.textContent = '';
+    render();
+  });
+  emailBtn.addEventListener('click', function(ev){
+    var email = emailInput.value.trim();
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!valid) {
+      ev.preventDefault();
+      emailInput.setAttribute('aria-invalid', 'true');
+      copyStatus.textContent = isEs()
+        ? 'Añade un email válido para que podamos responderte.'
+        : 'Add a valid email so we can reply to you.';
+      emailInput.focus();
+      return;
+    }
+    emailBtn.setAttribute('href', emailHref());
+    copyStatus.textContent = isEs()
+      ? 'Abriendo tu correo: solo tienes que darle a enviar.'
+      : 'Opening your mail app — just press send.';
+  });
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  copyBtn.addEventListener('click', function(){
+    var text = messageText();
+    function done(ok){
+      copyStatus.textContent = ok
+        ? (isEs() ? 'Copiado ✓ Ahora pégalo en el mensaje de Instagram.' : 'Copied ✓ Now paste it into the Instagram DM.')
+        : (isEs() ? 'No se pudo copiar aquí: mantén pulsado el mensaje de arriba para copiarlo manualmente.' : 'Copy didn’t work here — long-press the message above to copy it manually.');
+      if (ok) {
+        copyBtn.textContent = isEs() ? 'Copiado ✓' : 'Copied ✓';
+        setTimeout(function(){ copyBtn.textContent = isEs() ? 'Copiar mensaje' : 'Copy message'; }, 2600);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  });
+
+  document.addEventListener('limitless-lang', function(){
+    copyStatus.textContent = '';
+    copyBtn.textContent = isEs() ? 'Copiar mensaje' : 'Copy message';
+    render();
+  });
+
+  render();
+})();
+</script>
+
+<script>
+/* EN/ES toggle. Every translatable element is matched by its exact English
+   text; the original English HTML is captured from the DOM, so toggling back
+   restores the page exactly. The DM keyword LIMITLESS stays the same in
+   both languages. Choice lives in memory only (no storage). */
+(function(){
+  var ES = {
+    "Services": "Servicios",
+    "How it starts": "Cómo empezar",
+    "IT, systems & content for growing brands": "<span class=\"dot\" aria-hidden=\"true\"></span> IT, sistemas y contenido para marcas en crecimiento",
+    "No limits.": "Sin límites.",
+    "No ceilings.": "Sin techos.",
+    "Just the beginning.": "Solo el comienzo.",
+    "Limitless Solutions builds the tech, systems and content behind brands that want to grow — websites that convert, workflows that save hours, content that gets seen, and AI agents that answer your DMs. From Barcelona, for the world.": "Limitless Solutions crea la <strong>tecnología, los sistemas y el contenido</strong> detrás de las marcas que quieren crecer: webs que convierten, flujos de trabajo que ahorran horas, contenido que se ve y agentes de IA que responden tus mensajes. Desde Barcelona, para todo el mundo.",
+    "DM “LIMITLESS” on Instagram →": "Envía “LIMITLESS” por Instagram <span class=\"arrow\" aria-hidden=\"true\">→</span>",
+    "Build my first message": "Crear mi primer mensaje",
+    "One word starts it: send LIMITLESS to @limitlesssolutionsbcn and tell us where you’re stuck.": "Una palabra lo pone en marcha: envía <code>LIMITLESS</code> a <strong>@limitlesssolutionsbcn</strong> y cuéntanos qué te está frenando.",
+    "IT · Systems · Content · AI Agents — one partner for the tech, the systems and the story.": "IT · Sistemas · Contenido · Agentes de IA: un solo aliado para la tecnología, los sistemas y tu historia.",
+    "Barcelona → worldwide": "Barcelona → para todo el mundo",
+    "For growing brands, creators and businesses ready to level up": "Para <strong>marcas en crecimiento, creadores y negocios</strong> listos para subir de nivel",
+    "Start in the DMs — no forms, no waiting rooms": "Empieza por mensaje directo: <strong>sin formularios ni salas de espera</strong>",
+    "What we build for you": "Qué construimos <span class=\"grad\">para ti</span>",
+    "Three pillars, one goal: a brand that runs smoothly and grows visibly. Pick one, or let us connect all three.": "Tres pilares, un objetivo: una marca que funciona sin fricción y crece de forma visible. Elige uno o deja que conectemos los tres.",
+    "IT & Systems": "IT y sistemas",
+    "For brands drowning in manual work": "Para marcas ahogadas en trabajo manual",
+    "The backbone of your business, set up properly: tools that talk to each other, automations that remove repetitive tasks, and a setup your team can actually run.": "La columna vertebral de tu negocio, bien configurada: herramientas que se comunican entre sí, automatizaciones que eliminan tareas repetitivas y una configuración que tu equipo puede gestionar de verdad.",
+    "Business systems setup": "Configuración de sistemas de negocio",
+    "Automations & workflows": "Automatizaciones y flujos de trabajo",
+    "Accounts & tools organised": "Cuentas y herramientas organizadas",
+    "Tech support that answers": "Soporte técnico que responde",
+    "Content that converts": "Contenido que convierte",
+    "For brands that need to be seen — and chosen": "Para marcas que necesitan ser vistas… y elegidas",
+    "Landing pages, social content and campaigns with one job: turning attention into clients. Clear message, strong look, a call to action people actually tap.": "Landing pages, contenido para redes sociales y campañas con un solo objetivo: convertir la atención en clientes. Mensaje claro, imagen potente y una llamada a la acción que la gente sí pulsa.",
+    "Instagram content systems": "Sistemas de contenido para Instagram",
+    "Reels & carousels": "Reels y carruseles",
+    "Brand look & messaging": "Imagen de marca y mensajes",
+    "AI agents for your business": "Agentes de IA para tu negocio",
+    "For brands whose DMs never sleep": "Para marcas cuyos mensajes nunca duermen",
+    "An AI agent that greets your followers, answers the questions you get every day, and points people to buy or book — while you focus on the work only you can do.": "Un agente de IA que saluda a tus seguidores, responde las preguntas que recibes cada día y guía a las personas a comprar o reservar, mientras tú te concentras en el trabajo que solo tú puedes hacer.",
+    "DM agent setup": "Configuración del agente de mensajes",
+    "FAQs answered 24/7": "Preguntas frecuentes respondidas 24/7",
+    "Leads captured, not lost": "Clientes potenciales captados, no perdidos",
+    "Handover to you when it matters": "Te pasa la conversación cuando importa",
+    "Not sure what to say? We wrote it for you.": "¿No sabes qué decir? <span class=\"grad\">Lo escribimos por ti.</span>",
+    "Most clients start with a single message. Pick what you need, add your name and email, and send it straight to our inbox — or drop it into our Instagram DM instead.": "La mayoría de los clientes empieza con un solo mensaje. Elige lo que necesitas, añade tu nombre y tu email, y envíalo directamente a nuestro correo, o pégalo en nuestro buzón de Instagram si lo prefieres.",
+    "Choose your goal — clients, systems, content or an AI agent.": "<b>Elige tu objetivo</b>: clientes, sistemas, contenido o un agente de IA.",
+    "Add your name and email — so we can reply to you directly.": "<b>Añade tu nombre y tu email</b>: así podremos responderte directamente.",
+    "Send it your way — by email in one tap, or paste it into the Instagram DM.": "<b>Envíalo como prefieras</b>: por email con un toque, o pégalo en el mensaje de Instagram.",
+    "What do you need most?": "¿Qué necesitas más?",
+    "More clients": "Más clientes",
+    "IT & systems": "IT y sistemas",
+    "Content": "Contenido",
+    "AI DM agent": "Agente de IA",
+    "A landing page": "Una landing page",
+    "Your name or brand (optional)": "Tu nombre o marca <span>(opcional)</span>",
+    "Your email (so we can reply)": "Tu email <span>(para poder responderte)</span>",
+    "Your message": "Tu mensaje",
+    "Send by email": "Enviar por email",
+    "Open Instagram DM →": "Abrir mensaje de Instagram <span class=\"arrow\" aria-hidden=\"true\">→</span>",
+    "The email button opens your mail app with everything pre-filled — you just press send. No mail app? Send it by Instagram DM instead.": "El botón de email abre tu correo con todo ya redactado: solo tienes que darle a enviar. ¿No tienes app de correo? Envíalo por mensaje de Instagram.",
+    "Copy message": "Copiar mensaje",
+    "No intake forms, no discovery-call maze. Three steps between you and momentum.": "Sin formularios de registro ni laberintos de llamadas. Tres pasos entre tú y el impulso.",
+    "Message @limitlesssolutionsbcn on Instagram with the word LIMITLESS and one line about your brand.": "Escribe a <code>@limitlesssolutionsbcn</code> en Instagram con la palabra <code>LIMITLESS</code> y una línea sobre tu marca.",
+    "We map the bottleneck": "Detectamos el cuello de botella",
+    "We look at where growth is leaking — tech, systems, content or follow-up — and agree the highest-impact fix first.": "Miramos por dónde se escapa el crecimiento —tecnología, sistemas, contenido o seguimiento— y acordamos primero la solución de mayor impacto.",
+    "We build, you grow": "Nosotros construimos, tú creces",
+    "We set it up, show you how it runs, and keep improving it with you. Barcelona-based, working worldwide.": "Lo configuramos, te mostramos cómo funciona y seguimos mejorándolo contigo. Con base en Barcelona, trabajando para todo el mundo.",
+    "Sound familiar?": "¿Te suena <span class=\"grad\">familiar?</span>",
+    "If you nodded at any of these, you’re exactly who Limitless was built for.": "Si has asentido con alguna de estas, eres exactamente la persona para la que se creó Limitless.",
+    "That’s me — let’s talk →": "Soy yo: hablemos <span class=\"arrow\" aria-hidden=\"true\">→</span>",
+    "You post, but clients don’t come. Attention without a path to buy is just noise — we build the path.": "<b>Publicas, pero los clientes no llegan.</b> La atención sin un camino hacia la compra es solo ruido: nosotros construimos ese camino.",
+    "Everything runs through you. DMs, follow-ups, tools, content — if you stop, it all stops.": "<b>Todo pasa por ti.</b> Mensajes, seguimientos, herramientas, contenido: si tú paras, todo para.",
+    "Your tech is a patchwork. Accounts, apps and files everywhere, nothing connected.": "<b>Tu tecnología es un rompecabezas.</b> Cuentas, aplicaciones y archivos por todas partes, nada conectado.",
+    "You’re ready to look the part. A brand that feels premium gets treated — and paid — like one.": "<b>Quieres estar a la altura.</b> Una marca que se siente premium recibe un trato —y unos precios— a su altura.",
+    "Before you DM": "Antes de escribirnos",
+    "How do we start?+": "¿Cómo empezamos?<span class=\"plus\" aria-hidden=\"true\">+</span>",
+    "Send the word LIMITLESS to @limitlesssolutionsbcn on Instagram, plus one line about your brand and what you need. We’ll reply there and take it step by step — no form to fill in first.": "Envía la palabra <strong>LIMITLESS</strong> a <a href=\"https://ig.me/m/limitlesssolutionsbcn\" target=\"_blank\" rel=\"noopener\">@limitlesssolutionsbcn en Instagram</a>, junto con una línea sobre tu marca y lo que necesitas. Te responderemos allí y avanzaremos paso a paso, sin formularios previos.",
+    "Where are you based? Do you work remotely?+": "¿Desde dónde trabajan? ¿Trabajan a distancia?<span class=\"plus\" aria-hidden=\"true\">+</span>",
+    "We’re in Barcelona and work with brands worldwide. Everything — setup, content, systems, AI agents — can be built and handed over remotely.": "Estamos en Barcelona y trabajamos con marcas de todo el mundo. Todo —configuración, contenido, sistemas, agentes de IA— se puede construir y entregar a distancia.",
+    "I don’t know exactly what I need. Is that a problem?+": "No sé exactamente qué necesito. ¿Es un problema?<span class=\"plus\" aria-hidden=\"true\">+</span>",
+    "Not at all — that’s the normal starting point. Tell us the symptom (“no clients from Instagram”, “I’m buried in DMs”, “my tools are a mess”) and we’ll identify the fix with the biggest impact first.": "Para nada: es el punto de partida normal. Cuéntanos el síntoma («no me llegan clientes desde Instagram», «no doy abasto con los mensajes», «mis herramientas son un caos») y identificaremos primero la solución de mayor impacto.",
+    "What does an AI DM agent actually do?+": "¿Qué hace exactamente un agente de IA para mensajes?<span class=\"plus\" aria-hidden=\"true\">+</span>",
+    "It greets people who message your business, answers your most common questions, shares the right links, and captures leads — day and night. When a conversation needs a human, it hands over to you with the context intact.": "Saluda a las personas que escriben a tu negocio, responde tus preguntas más frecuentes, comparte los enlaces adecuados y capta clientes potenciales, de día y de noche. Cuando una conversación necesita a una persona, te la pasa con todo el contexto.",
+    "What does it cost?+": "¿Cuánto cuesta?<span class=\"plus\" aria-hidden=\"true\">+</span>",
+    "It depends on what we build — a landing page, a systems setup and an AI agent are very different scopes. DM us what you’re aiming for and we’ll scope it honestly before anything starts, so there are no surprises.": "Depende de lo que construyamos: una landing page, una configuración de sistemas y un agente de IA son alcances muy distintos. Escríbenos qué quieres lograr y definiremos el alcance con honestidad antes de empezar, para que no haya sorpresas.",
+    "Your ceiling isoptional.": "Tu techo es<br /><span class=\"grad\">opcional.</span>",
+    "Send one word and start the conversation. We’ll take it from there — systems, content and AI that help your brand grow without limits.": "Envía una palabra y empieza la conversación. Nosotros nos encargamos del resto: sistemas, contenido e IA para que tu marca crezca sin límites.",
+    "DM “LIMITLESS” now →": "Envía “LIMITLESS” ahora <span class=\"arrow\" aria-hidden=\"true\">→</span>",
+    "See @limitlesssolutionsbcn": "Ver @limitlesssolutionsbcn",
+    "Solutions · No limits. No ceilings. Just the beginning. ♾️": "Solutions · Sin límites. Sin techos. Solo el comienzo. ♾️"
+  };
+
+  var ALLOWED = {STRONG:1, B:1, EM:1, I:1, CODE:1, SPAN:1, A:1, BR:1};
+  function norm(t){ return t.replace(/\s+/g, ' ').trim(); }
+
+  var entries = [];
+  Array.prototype.forEach.call(document.querySelectorAll('body *'), function(el){
+    if (el.id === 'preview' || el.id === 'copyStatus') return;
+    var key = norm(el.textContent || '');
+    if (!Object.prototype.hasOwnProperty.call(ES, key)) return;
+    var desc = el.querySelectorAll('*');
+    for (var i = 0; i < desc.length; i++) {
+      if (!ALLOWED[desc[i].tagName]) return; /* never replace structural containers */
+      if (norm(desc[i].textContent || '') === key) return; /* innermost match wins, keep wrappers (and links) intact */
+    }
+    var es = (el.classList && el.classList.contains('route'))
+      ? 'Barcelona <span class="grad">→ para todo el mundo</span>'
+      : ES[key];
+    entries.push({el: el, en: el.innerHTML, es: es});
+  });
+
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.lang-btn'));
+  var brandInput = document.getElementById('brandName');
+  var brandLink = document.querySelector('.brand');
+  var heroLogo = document.querySelector('.logo-stage svg.loop');
+  var pageNav = document.querySelector('.nav nav');
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var EN_TITLE = document.title;
+  var EN_DESC = metaDesc ? metaDesc.getAttribute('content') : '';
+
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    entries.forEach(function(e){ e.el.innerHTML = (lang === 'es') ? e.es : e.en; });
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    if (brandInput) brandInput.placeholder = (lang === 'es') ? 'p. ej. Sofía — Bloom Studio' : 'e.g. Sofia — Bloom Studio';
+    if (brandLink) brandLink.setAttribute('aria-label', (lang === 'es') ? 'Limitless Solutions — inicio' : 'Limitless Solutions — home');
+    if (heroLogo) heroLogo.setAttribute('aria-label', (lang === 'es')
+      ? 'El logo de Limitless: una cinta infinita gruesa de azul a cian sobre azul marino casi negro'
+      : 'The Limitless logo: a thick blue-to-cyan infinity ribbon on near-black navy');
+    if (pageNav) pageNav.setAttribute('aria-label', (lang === 'es') ? 'Página' : 'Page');
+    document.title = (lang === 'es') ? 'Limitless Solutions — Sin límites. Sin techos.' : EN_TITLE;
+    if (metaDesc) metaDesc.setAttribute('content', (lang === 'es')
+      ? 'Limitless Solutions — IT, sistemas y contenido para marcas en crecimiento. Barcelona → para todo el mundo. Envía «LIMITLESS» por Instagram para empezar.'
+      : EN_DESC);
+    document.dispatchEvent(new Event('limitless-lang'));
+  }
+
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+
+  var initial = ((navigator.language || 'en').toLowerCase().indexOf('es') === 0) ? 'es' : 'en';
+  setLang(initial);
+})();
+</script>
+</body>
+</html>
